@@ -14,6 +14,7 @@ COPY pyproject.toml .
 COPY src ./src
 COPY tests ./tests
 COPY sample_data ./sample_data
+COPY tools ./tools
 
 ENV PYTHONPATH=/app/src
 
