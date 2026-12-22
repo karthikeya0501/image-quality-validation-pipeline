@@ -51,7 +51,7 @@ image-quality-validation-pipeline/
 ├── tests/              # pytest: quality gate, pipeline, processing
 ├── sample_data/        # synthetic good + failure-mode sample images
 ├── reports/            # RESULTS.md, reports, generated images
-├── tools/generate_images.py
+├── tools/              # generate_images.py, benchmark_batch.py
 ├── Dockerfile
 └── .github/workflows/tests.yml
 ```
@@ -91,6 +91,19 @@ python -m pytest -v
 GitHub Actions runs the same test suite on every push and pull
 request, uploads the test and failed-case reports as artifacts, and
 also builds and runs the Docker image.
+
+## Batch benchmark (1,000+ images)
+
+```bash
+PYTHONPATH=src python tools/benchmark_batch.py
+```
+
+Verified result on 1,040 synthetic anonymised-style images
+(800 good, 240 predefined invalid): **800/800 good images accepted**
+and **240/240 invalid images detected (100%)** — 40 each of blurred,
+dark, overexposed, blank, wrong-size and corrupted — in about
+6 seconds. Full report:
+[`reports/benchmark_results.md`](reports/benchmark_results.md).
 
 ## Docker
 

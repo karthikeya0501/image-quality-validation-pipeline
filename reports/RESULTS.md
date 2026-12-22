@@ -4,7 +4,7 @@ Verified run on 22 December 2026 (Python 3.12, OpenCV, NumPy, pytest).
 
 ## Automated tests
 
-**15 passed, 0 failed** — full output in
+**42 passed, 0 failed** — full output in
 [`pytest_results.txt`](pytest_results.txt), screenshot:
 [`images/test_results.png`](images/test_results.png).
 
@@ -13,7 +13,17 @@ Verified run on 22 December 2026 (Python 3.12, OpenCV, NumPy, pytest).
 There is a dedicated test case for each image-quality failure:
 missing file, unsupported format, corrupted file, wrong size,
 blurred, too dark, overexposed and blank — plus pipeline, batch
-reporting and processing tests.
+reporting and processing tests. Extended tests cover custom
+quality thresholds, supported file formats, CLI exit codes, batch
+edge cases and the benchmark script.
+
+## Batch benchmark (1,000+ images)
+
+[`benchmark_results.md`](benchmark_results.md): **1,040 synthetic
+anonymised-style images** processed in 6.09 s (170.6 images/second).
+800/800 good images accepted; **240/240 predefined invalid images
+detected (100%)** — 40 each of blurred, dark, overexposed, blank,
+wrong-size and corrupted.
 
 ## Sample input / output
 

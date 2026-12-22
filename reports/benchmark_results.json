@@ -1,0 +1,21 @@
+{
+  "total_images": 1040,
+  "good_images": 800,
+  "good_accepted": 800,
+  "good_acceptance_rate_percent": 100.0,
+  "invalid_images": 240,
+  "invalid_detected": 240,
+  "invalid_detection_rate_percent": 100.0,
+  "detected_by_mode": {
+    "blurred": 40,
+    "dark": 40,
+    "overexposed": 40,
+    "blank": 40,
+    "wrong_size": 40,
+    "corrupted": 40
+  },
+  "per_failure_mode": 40,
+  "elapsed_seconds": 6.09,
+  "images_per_second": 170.6,
+  "note": "Synthetic anonymised-style images generated programmatically; no patient data."
+}
