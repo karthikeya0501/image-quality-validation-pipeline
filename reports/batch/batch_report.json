@@ -1,0 +1,48 @@
+{
+  "input_dir": "sample_data",
+  "total": 7,
+  "accepted": [
+    {
+      "file": "good_scan.png",
+      "output": "reports/batch/good_scan.png"
+    }
+  ],
+  "failed": [
+    {
+      "file": "blank_scan.png",
+      "reasons": [
+        "blank image: almost no intensity variation"
+      ]
+    },
+    {
+      "file": "blurred_scan.png",
+      "reasons": [
+        "blurred: sharpness (Laplacian variance) 1.119 < 20.0"
+      ]
+    },
+    {
+      "file": "corrupted_scan.png",
+      "reasons": [
+        "Could not decode image (file may be corrupted): sample_data/corrupted_scan.png"
+      ]
+    },
+    {
+      "file": "dark_scan.png",
+      "reasons": [
+        "too dark (underexposed): mean intensity 9.091 < 20.0"
+      ]
+    },
+    {
+      "file": "overexposed_scan.png",
+      "reasons": [
+        "overexposed: mean intensity 246.166 > 235.0"
+      ]
+    },
+    {
+      "file": "wrong_size_scan.png",
+      "reasons": [
+        "wrong size: expected 256x256, got 64x64"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run tests
+        run: python -m pytest -v --junitxml=reports/junit.xml
+
+      - name: Run batch demo (generates failed-cases report)
+        run: |
+          PYTHONPATH=src python -m image_quality_pipeline.cli \
+            --batch sample_data reports/batch --expected-size 256 256
+
+      - name: Upload test and failed-case reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            reports/junit.xml
+            reports/batch/failed_cases.json
+            reports/batch/failed_cases.md
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build Docker image
+        run: docker build -t image-quality-validation-pipeline .
+
+      - name: Run tests and batch demo in Docker
+        run: docker run --rm image-quality-validation-pipeline

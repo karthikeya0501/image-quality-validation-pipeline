@@ -1,0 +1,35 @@
+{
+  "input": "sample_data/good_scan.png",
+  "output": "reports/processed_scan.png",
+  "accepted": true,
+  "steps": [
+    "grayscale",
+    "denoise:median",
+    "clahe",
+    "normalize"
+  ],
+  "quality_before": {
+    "width": 256,
+    "height": 256,
+    "channels": 1,
+    "mean_intensity": 63.745,
+    "std_intensity": 45.524,
+    "contrast": 45.524,
+    "sharpness_laplacian_variance": 2868.321,
+    "is_blank": false,
+    "issues": [],
+    "is_usable": true
+  },
+  "quality_after": {
+    "width": 256,
+    "height": 256,
+    "channels": 1,
+    "mean_intensity": 81.515,
+    "std_intensity": 49.378,
+    "contrast": 49.378,
+    "sharpness_laplacian_variance": 1093.098,
+    "is_blank": false,
+    "issues": [],
+    "is_usable": true
+  }
+}

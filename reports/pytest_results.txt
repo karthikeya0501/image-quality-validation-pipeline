@@ -1,0 +1,24 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- python
+rootdir: .
+configfile: pyproject.toml
+testpaths: tests
+collecting ... collected 15 items
+
+tests/test_pipeline.py::test_pipeline_accepts_and_enhances_good_image PASSED [  6%]
+tests/test_pipeline.py::test_batch_reports_each_failed_case_with_reason PASSED [ 13%]
+tests/test_processing.py::test_to_grayscale PASSED                       [ 20%]
+tests/test_processing.py::test_denoise_methods PASSED                    [ 26%]
+tests/test_processing.py::test_enhance_and_normalize PASSED              [ 33%]
+tests/test_processing.py::test_resize PASSED                             [ 40%]
+tests/test_quality_gate.py::test_good_image_is_accepted PASSED           [ 46%]
+tests/test_quality_gate.py::test_missing_file_rejected PASSED            [ 53%]
+tests/test_quality_gate.py::test_unsupported_format_rejected PASSED      [ 60%]
+tests/test_quality_gate.py::test_corrupted_image_rejected PASSED         [ 66%]
+tests/test_quality_gate.py::test_wrong_size_rejected_with_reason PASSED  [ 73%]
+tests/test_quality_gate.py::test_blurred_image_rejected_with_reason PASSED [ 80%]
+tests/test_quality_gate.py::test_too_dark_image_rejected_with_reason PASSED [ 86%]
+tests/test_quality_gate.py::test_overexposed_image_rejected_with_reason PASSED [ 93%]
+tests/test_quality_gate.py::test_blank_image_rejected_with_reason PASSED [100%]
+
+============================== 15 passed in 0.46s ==============================
